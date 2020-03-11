@@ -10,9 +10,28 @@ struct Value {
 
 struct Metallib {
     magic_number = b"MTLB",
-    unknown: u32 = 0x00028001, //?
-    unknown: u64 = 3, //?
-    unknown: [u64; 9],
+    /// Seen 0x00028001
+    unknown: u32,
+    /// Seen 3, 2
+    unknown: u64,
+    /// Total length including what has come before
+    file_size: u64,
+    /// Seen 0x58
+    unknown: u64,
+    /// Seen 0x18B, 0x106
+    unknown: u64,
+    /// Seen 0x1EB, 0x166
+    unknown: u64,
+    /// Seen 0x34, 0x2C
+    unknown: u64,
+    /// Seen 0x21F, 0x192
+    unknown: u64,
+    /// Seen 0x18, 0x10
+    unknown: u64,
+    /// Seen 0x237, 0x1A2
+    unknown: u64,
+    /// Seen 0x1EC0, 0x1480
+    unknown: u64,
 
     num_entries: u32,
     headers: [Header; num_entries],
