@@ -28,8 +28,7 @@ struct Metallib {
     unknown: u64,
     /// Seen 0x18, 0x10
     unknown: u64,
-    /// Seen 0x237, 0x1A2
-    unknown: u64,
+    bitcode_start: u64,
     total_bitcode_length: u64,
 
     num_entries: u32,
