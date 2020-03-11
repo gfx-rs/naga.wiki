@@ -35,9 +35,9 @@ struct Metallib {
     headers: [Header; num_entries],
     endt_tag = b"ENDT",
 
-    types: [Empty | Type; N],
+    types: [Empty | Type; num_entries],
 
-    empties: [Empty; empties_2_length / 8],
+    empties: [Empty; num_entries],
 
     /// Code!
     bitcode: [LLVMBitcode; num_entries],
