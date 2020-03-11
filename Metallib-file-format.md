@@ -1,4 +1,4 @@
-Metallibs are very simple files, however there is no documentation on them and it's unlikely there ever will be. Hopefully, Naga will be able to produce these files directly without having to pas through a text representation and then be compiled for a second time.
+Metallibs are very simple files, however there is no documentation on them and it's unlikely there ever will be. Hopefully, Naga will be able to produce these files directly without having to pass through a text representation and then be compiled for a second time. These files do have some optimizations applied to them (there is at least some inlining), however it is currently unknown exactly what is done.
 
 In some bastardised rust notation this is the file format (all numbers little endian):
 ```rust
