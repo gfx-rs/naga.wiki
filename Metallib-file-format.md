@@ -24,10 +24,10 @@ struct Metallib {
     unknown: u64,
     /// Seen 0x34, 0x2C
     unknown: u64,
-    /// Seen 0x21F, 0x192
-    unknown: u64,
-    /// Seen 0x18, 0x10
-    unknown: u64,
+
+    empties_2_start: u64,
+    empties_2_length: u64,
+
     bitcode_start: u64,
     total_bitcode_length: u64,
 
@@ -44,8 +44,10 @@ struct Metallib {
     vaty: Value,
     endt_tag = b"ENDT",
 
-    /// Empty things??
-    empties: [Empty; 6],
+    /// Empty things?? N is 3
+    empties: [Empty; N],
+
+    empties_2: [Empty; empties_2_length / 8],
 
     /// Code!
     bitcode: [LLVMBitcode; num_entries],
