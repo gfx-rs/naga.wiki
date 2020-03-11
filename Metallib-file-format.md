@@ -12,8 +12,9 @@ struct Metallib {
     magic_number = b"MTLB",
     /// Seen 0x00028001
     unknown: u32,
-    /// Seen 3, 2
-    unknown: u64,
+    /// File format version, 3 is documented here. WARNING version 2 exists in the wild.
+    format_version: u64,
+
     /// Total length including what has come before
     file_size: u64,
 
@@ -32,7 +33,7 @@ struct Metallib {
 
     num_entries: u32,
     headers: [Header; num_entries],
-    endt_ tag = b"ENDT",
+    endt_tag = b"ENDT",
 
     types: [Empty | Type; N],
 
