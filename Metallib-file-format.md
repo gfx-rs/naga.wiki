@@ -16,17 +16,16 @@ struct Metallib {
     unknown: u64,
     /// Total length including what has come before
     file_size: u64,
-    /// Seen 0x58
-    unknown: u64,
-    /// Seen 0x18B, 0x106
-    unknown: u64,
-    /// Seen 0x1EB, 0x166
-    unknown: u64,
-    /// Seen 0x34, 0x2C
-    unknown: u64,
 
-    empties_2_start: u64,
-    empties_2_length: u64,
+    /// Address of num_entries
+    headers_start: u64,
+    headers_len: u64,
+
+    types_start: u64,
+    types_length: u64,
+
+    empties_start: u64,
+    empties_length: u64,
 
     bitcode_start: u64,
     total_bitcode_length: u64,
@@ -35,19 +34,9 @@ struct Metallib {
     headers: [Header; num_entries],
     endt_ tag = b"ENDT",
 
-    len_?:u32,
-    vatt_tag = b"VATT",
-    /// No idea, seen [0x0001, b"position\0", 0x8000]
-    vatt: Value,
-    vaty_tag = b"VATY",
-    /// No clue, seen [0x01, 0x00, 0x06]
-    vaty: Value,
-    endt_tag = b"ENDT",
+    types: [Empty | Type; N],
 
-    /// Empty things?? N is 3
-    empties: [Empty; N],
-
-    empties_2: [Empty; empties_2_length / 8],
+    empties: [Empty; empties_2_length / 8],
 
     /// Code!
     bitcode: [LLVMBitcode; num_entries],
@@ -82,6 +71,17 @@ struct Header {
     vers: Value, 
 
     endt_ tag = b"ENDT",
+}
+
+struct Type {
+    length: u32,
+    vatt_tag = b"VATT",
+    /// No idea, seen [0x0001, b"position\0", 0x8000]
+    vatt: Value,
+    vaty_tag = b"VATY",
+    /// No clue, seen [0x01, 0x00, 0x06]
+    vaty: Value,
+    endt_tag = b"ENDT",
 }
 
 struct Empty {
