@@ -46,7 +46,7 @@ struct Metallib {
 }
 
 struct Header {
-    /// Total length of this header
+    /// Total length of this header, including this field
     length: u32,
 
     name_tag = b"NAME",
@@ -77,6 +77,7 @@ struct Header {
 }
 
 struct Type {
+    // Length of this type, NOT including this field
     length: u32,
     vatt_tag = b"VATT",
     /// No idea, seen [0x0001, b"position\0", 0x8000]
@@ -87,6 +88,7 @@ struct Type {
     endt_tag = b"ENDT",
 }
 
+/// Related to Type with some fields missing
 struct Empty {
     /// Always 4 for obvious reasons
     length: u32 = 4,
