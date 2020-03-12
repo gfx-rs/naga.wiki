@@ -35,8 +35,8 @@ struct Metallib {
     headers: [Header; num_entries],
     endt_tag = b"ENDT", // Exists in version 3 but not version 2??
 
+    // These are related and possibly to do with the input and output types of the entry points.
     types: [Empty | Type; num_entries],
-
     empties: [Empty; num_entries],
 
     /// Code!
