@@ -33,7 +33,7 @@ struct Metallib {
 
     num_entries: u32,
     headers: [Header; num_entries],
-    endt_tag = b"ENDT",
+    endt_tag = b"ENDT", // Exists in version 3 but not version 2??
 
     types: [Empty | Type; num_entries],
 
