@@ -12,7 +12,8 @@ struct Metallib {
     magic_number = b"MTLB",
     /// Seen [0x01, 0x80, 0x02, 0x00], [0x01, 0x00, 0x02, 0x00]
     unknown: [u8; 4],
-    /// File format version, 3 is documented here. WARNING version 2 exists in the wild.
+    /// File format version, 3 is documented here.
+    /// WARNING version 2 exists in the wild.
     format_version: u64,
 
     /// Total length including what has come before
@@ -35,7 +36,8 @@ struct Metallib {
     headers: [Header; num_entries],
     endt_tag = b"ENDT", // Exists in version 3 but not version 2??
 
-    // These are related and possibly to do with the input and output types of the entry points.
+    // These are related and possibly to do with the input and output
+    // types of the entry points.
     types: [Empty | Type; num_entries],
     empties: [Empty; num_entries],
 
