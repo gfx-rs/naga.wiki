@@ -1,3 +1,7 @@
+[Compiling Shader Code into a Library with Metal’s Command-Line Tools](https://developer.apple.com/documentation/metal/shader_libraries/compiling_shader_code_into_a_library_with_metal_s_command-line_tools)
+
+[Generating and Loading a Metal Library Symbol File](https://developer.apple.com/documentation/metal/shader_libraries/generating_and_loading_a_metal_library_symbol_file) (metallibsym)
+
 Metallibs are very simple files, however there is no documentation on them and it's unlikely there ever will be. Hopefully, Naga will be able to produce these files directly without having to pass through a text representation and then be compiled for a second time. These files do have some optimizations applied to them (there is at least some inlining), however it is currently unknown exactly what is done.
 
 In some bastardised rust notation this is the file format (all numbers little endian):
